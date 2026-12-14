@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Michael &amp; Matilda invite you to their wedding · 17 September 2027</title>
+<meta name="description" content="Michael & Matilda invite you to their wedding on the Sunshine Coast, 17 September 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ocean: #1d3b4a;
+    --ocean-deep: #13283a;
+    --teal: #2f6d78;
+    --seaglass: #7fb3b5;
+    --coral: #d9825b;
+    --peach: #f2c3a2;
+    --sand: #f7efe4;
+    --paper: #fcf8f2;
+    --ink: #1f2d35;
+    --muted: #5b6870;
+    --serif: "Cormorant Garamond", Georgia, serif;
+    --sans: "Jost", system-ui, sans-serif;
+    --hand: "Caveat", "Comic Sans MS", cursive;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--sans); font-weight: 300; color: var(--ink); background: var(--paper); line-height: 1.7; font-size: 17px; }
+  img { display: block; max-width: 100%; }
+  a { color: var(--teal); }
+  strong { font-weight: 500; }
+
+  /* ---------- Nav ---------- */
+  nav { position: fixed; inset: 0 0 auto 0; z-index: 50; display: flex; justify-content: center; padding: 1rem 1.5rem; background: linear-gradient(180deg, rgba(19,40,58,.6), rgba(19,40,58,0)); transition: background .3s, box-shadow .3s; }
+  nav.scrolled { background: rgba(19,40,58,.95); box-shadow: 0 2px 20px rgba(0,0,0,.15); }
+  nav a { color: var(--sand); text-decoration: none; font-size: .76rem; letter-spacing: .22em; text-transform: uppercase; opacity: .9; }
+  nav a:hover { opacity: 1; color: var(--peach); }
+  nav .rsvp-link { border: 1px solid var(--peach); padding: .25rem .9rem; }
+  .nav-toggle { display: none; }
+
+  /* ---------- Hero ---------- */
+  .hero { position: relative; min-height: 100vh; display: flex; align-items: center; color: var(--sand); overflow: hidden; background: var(--ocean-deep); }
+  .hero-photo { position: absolute; top: 0; bottom: 0; left: 44%; width: 56%; height: 100%; object-fit: cover; object-position: 45% 50%; }
+  .hero::after { content: ""; position: absolute; inset: 0;
+    background: linear-gradient(90deg, var(--ocean-deep) 0%, var(--ocean-deep) 44%, rgba(19,40,58,0) 54%); }
+  .hero-inner { position: relative; z-index: 1; padding: 7rem clamp(1.5rem, 6vw, 5rem) 4rem; max-width: 48%; }
+  .eyebrow { font-size: .8rem; letter-spacing: .35em; text-transform: uppercase; color: var(--peach); }
+  .hero h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(3.2rem, 9vw, 6.8rem); line-height: .95; margin: .4rem 0 .6rem; }
+  .hero h1 .amp { display: block; font-style: italic; color: var(--peach); font-size: .55em; line-height: 1.2; }
+  .hero .invite { font-family: var(--serif); font-style: italic; font-size: clamp(1.5rem, 3.2vw, 2.1rem); }
+  .hero .when { margin-top: 1rem; font-size: .9rem; letter-spacing: .2em; text-transform: uppercase; }
+  .countdown { display: flex; gap: clamp(1.2rem, 4vw, 2.5rem); margin: 2.4rem 0; }
+  .countdown span { display: block; font-family: var(--serif); font-size: clamp(2rem, 5vw, 2.8rem); line-height: 1; }
+  .countdown small { font-size: .66rem; letter-spacing: .25em; text-transform: uppercase; opacity: .75; }
+  .btn { display: inline-block; background: var(--coral); color: var(--ocean-deep); border: none; padding: .95rem 2.4rem; font-family: var(--sans); font-size: .8rem; font-weight: 500; letter-spacing: .25em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background .2s, transform .2s; }
+  .btn:hover { background: var(--peach); transform: translateY(-1px); }
+  .btn:disabled { opacity: .6; cursor: wait; transform: none; }
+
+  /* ---------- Sections ---------- */
+  section { padding: clamp(4.5rem, 10vw, 7.5rem) 1.5rem; }
+  .wrap { max-width: 1040px; margin: 0 auto; }
+  .narrow { max-width: 700px; margin: 0 auto; }
+  .section-head { text-align: center; margin-bottom: 3rem; }
+  .section-head h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.4rem, 6vw, 3.6rem); line-height: 1.1; margin-top: .5rem; }
+  .section-head .eyebrow { color: var(--coral); }
+  .section-head .sub { color: var(--muted); margin-top: .8rem; }
+  .divider { width: 70px; height: 18px; margin: 1.2rem auto 0; color: var(--coral); }
+  .alt { background: var(--sand); }
+  .dark { background: var(--ocean); color: var(--sand); }
+  .dark .section-head .eyebrow { color: var(--peach); }
+  .dark .section-head .sub { color: rgba(247,239,228,.75); }
+  p + p { margin-top: 1rem; }
+
+  /* ---------- Story + polaroids ---------- */
+  .story-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+  .story-text .lead { font-family: var(--serif); font-size: 1.55rem; line-height: 1.5; margin-bottom: 1.2rem; }
+  .story-text p { color: var(--muted); }
+  .story-text .sign { font-family: var(--hand); font-size: 2rem; color: var(--teal); margin-top: 1.4rem; }
+  .polaroids { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem 1.2rem; padding: 1rem; }
+  .polaroid { background: #fff; padding: .7rem .7rem 0; box-shadow: 0 10px 30px rgba(19,40,58,.18); transition: transform .35s ease, box-shadow .35s ease; }
+  .polaroid img { width: 100%; aspect-ratio: 4/5; object-fit: cover; }
+  .polaroid figcaption { font-family: var(--hand); font-size: 1.45rem; text-align: center; color: var(--ink); padding: .35rem 0 .55rem; line-height: 1.2; }
+  .polaroid:nth-child(1) { transform: rotate(-4deg); }
+  .polaroid:nth-child(2) { transform: rotate(3deg) translateY(1.6rem); }
+  .polaroid:nth-child(3) { transform: rotate(2.5deg) translateY(-.6rem); }
+  .polaroid:nth-child(4) { transform: rotate(-3deg) translateY(1rem); }
+  .polaroid:hover { transform: rotate(0) scale(1.04); z-index: 2; box-shadow: 0 18px 40px rgba(19,40,58,.28); }
+
+  /* ---------- Events ---------- */
+  .events { display: grid; gap: 2.2rem; }
+  .event-card { display: grid; grid-template-columns: 260px 1fr; background: var(--paper); border: 1px solid rgba(217,130,91,.3); overflow: hidden; }
+  .event-card.no-photo { grid-template-columns: 1fr; }
+  .event-card .photo { position: relative; min-height: 260px; }
+  .event-card .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .event-body { padding: 2.2rem clamp(1.5rem, 4vw, 2.6rem); }
+  .event-body h3 { font-family: var(--serif); font-weight: 500; font-size: 2rem; line-height: 1.1; }
+  .event-body .date { font-size: .78rem; letter-spacing: .22em; text-transform: uppercase; color: var(--coral); margin: .35rem 0 1.2rem; }
+  .event-body p { color: var(--muted); }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: .9rem 1.6rem; margin: 1.4rem 0 0; padding-top: 1.2rem; border-top: 1px dashed rgba(47,109,120,.3); }
+  .facts div { font-size: .95rem; }
+  .facts dt { font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: var(--teal); font-weight: 500; }
+  .facts dd { color: var(--ink); }
+  .pill { display: inline-block; font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; padding: .2rem .7rem; border-radius: 999px; background: rgba(127,179,181,.22); color: var(--teal); font-weight: 500; margin: 0 .4rem .4rem 0; }
+  .pill.coral { background: rgba(217,130,91,.18); color: #a9552f; }
+  .timeline { margin-top: 1.2rem; }
+  .t-row { display: grid; grid-template-columns: 5.6rem 1fr; gap: 1rem; padding: .6rem 0; border-top: 1px dashed rgba(47,109,120,.22); }
+  .t-row:first-child { border-top: none; }
+  .t-row time { font-family: var(--serif); font-size: 1.2rem; color: var(--teal); }
+  .t-row span { color: var(--ink); }
+  .note { font-size: .9rem; background: rgba(242,195,162,.28); border-left: 3px solid var(--coral); padding: .7rem 1rem; color: var(--ink); margin-top: 1.2rem; }
+  .contacts { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1rem; }
+  .contact { flex: 1 1 200px; border: 1px solid rgba(47,109,120,.3); padding: .8rem 1rem; text-decoration: none; color: var(--ink); background: #fff; transition: border-color .2s; }
+  .contact:hover { border-color: var(--teal); }
+  .contact small { display: block; font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: var(--teal); }
+  .contact b { font-family: var(--serif); font-size: 1.35rem; font-weight: 500; }
+
+  /* ---------- Photo strip ---------- */
+  .strip { padding: 0; background: var(--ocean-deep); overflow: hidden; }
+  .strip-track { display: grid; grid-template-columns: 1.1fr .8fr 1.3fr .8fr 1fr; height: clamp(240px, 32vw, 420px); }
+  .strip-track figure { position: relative; overflow: hidden; }
+  .strip-track img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s ease, filter .6s; filter: saturate(.92); }
+  .strip-track figure:hover img { transform: scale(1.06); filter: saturate(1.05); }
+
+  /* ---------- Map ---------- */
+  .map-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-bottom: 1.4rem; }
+  .map-tab { background: transparent; border: 1px solid rgba(247,239,228,.4); color: var(--sand); font: inherit; font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; padding: .55rem 1.1rem; cursor: pointer; transition: all .2s; }
+  .map-tab:hover { border-color: var(--peach); }
+  .map-tab[aria-selected="true"] { background: var(--coral); border-color: var(--coral); color: var(--ocean-deep); }
+  .map-frame { position: relative; border: 6px solid rgba(247,239,228,.08); }
+  .map-frame iframe { display: block; width: 100%; aspect-ratio: 16/9; min-height: 320px; border: 0; }
+  .map-caption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem 1.5rem; margin-top: 1rem; font-size: .95rem; }
+  .map-caption address { font-style: normal; color: var(--peach); }
+  .dark a { color: var(--peach); }
+  .walk-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2.4rem; }
+  .walk { border-top: 2px solid var(--coral); padding-top: .8rem; }
+  .walk b { font-family: var(--serif); font-size: 1.3rem; font-weight: 500; display: block; }
+  .walk span { font-size: .92rem; opacity: .8; }
+
+  /* ---------- Stay ---------- */
+  .banner { display: flex; gap: 1.2rem; align-items: flex-start; background: var(--ocean); color: var(--sand); padding: 1.5rem 1.8rem; margin-bottom: 2.4rem; }
+  .banner .icon { font-size: 1.8rem; line-height: 1; }
+  .banner strong { color: var(--peach); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+  .card { padding: 2rem 1.8rem; background: #fff; border-top: 3px solid var(--seaglass); }
+  .card.featured { border-top-color: var(--coral); }
+  #stay .cards { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 700px) { #stay .cards { grid-template-columns: 1fr; } }
+  .card h3 { font-family: var(--serif); font-weight: 500; font-size: 1.5rem; margin-bottom: .6rem; line-height: 1.2; }
+  .card p, .card li { color: var(--muted); font-size: .97rem; }
+  .card ul { padding-left: 1.1rem; }
+  .card li + li { margin-top: .4rem; }
+
+  /* ---------- FAQ ---------- */
+  .faq-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+  .faq-photo { position: sticky; top: 6rem; }
+  .faq-photo img { width: 100%; aspect-ratio: 3/4; object-fit: cover; box-shadow: 18px 18px 0 var(--peach); }
+  details { border-bottom: 1px solid rgba(47,109,120,.25); padding: 1.2rem 0; }
+  summary { cursor: pointer; list-style: none; font-family: var(--serif); font-size: 1.4rem; display: flex; justify-content: space-between; gap: 1rem; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--coral); font-family: var(--sans); font-weight: 300; }
+  details[open] summary::after { content: "–"; }
+  details p { margin-top: .7rem; color: var(--muted); }
+
+
+  /* ---------- Donations ---------- */
+  .gift-intro { text-align: center; color: var(--muted); max-width: 600px; margin: 0 auto 2.4rem; }
+  .gift-intro .lead { font-family: var(--serif); font-size: 1.45rem; color: var(--ink); line-height: 1.5; margin-bottom: 1rem; }
+  .bank { background: #fff; border: 1px solid rgba(217,130,91,.35); max-width: 560px; margin: 0 auto; padding: 1.8rem clamp(1.2rem, 4vw, 2.2rem); box-shadow: 0 12px 34px rgba(19,40,58,.08); }
+  .bank h3 { font-family: var(--serif); font-weight: 500; font-size: 1.5rem; text-align: center; margin-bottom: 1rem; }
+  .bank-row { display: grid; grid-template-columns: 9rem 1fr auto; align-items: center; gap: 1rem; padding: .75rem 0; border-top: 1px dashed rgba(47,109,120,.25); }
+  .bank-row:first-of-type { border-top: none; }
+  .bank-row dt { font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: var(--teal); font-weight: 500; }
+  .bank-row dd { font-family: var(--serif); font-size: 1.3rem; }
+  .copy-btn { background: none; border: 1px solid rgba(47,109,120,.35); color: var(--teal); font: inherit; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; padding: .3rem .7rem; cursor: pointer; transition: all .2s; }
+  .copy-btn:hover { background: var(--teal); color: var(--sand); }
+  .copy-btn.done { background: var(--coral); border-color: var(--coral); color: var(--ocean-deep); }
+  .gift-link { text-align: center; margin-top: 1.8rem; }
+  @media (max-width: 560px) { .bank-row { grid-template-columns: 1fr auto; } .bank-row dt { grid-column: 1 / -1; } }
+
+  /* ---------- RSVP ---------- */
+  #rsvp { position: relative; color: var(--sand); background: var(--ocean-deep); overflow: hidden; }
+  #rsvp .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; opacity: .18; filter: grayscale(.3); }
+  #rsvp .narrow { position: relative; }
+  #rsvp .section-head .eyebrow { color: var(--peach); }
+  .deadline { text-align: center; margin: -1.6rem 0 2.6rem; font-style: italic; font-family: var(--serif); font-size: 1.25rem; }
+  form { background: var(--paper); color: var(--ink); padding: clamp(1.8rem, 5vw, 3rem); box-shadow: 0 20px 60px rgba(0,0,0,.3); }
+  .form-section { font-family: var(--serif); font-size: 1.5rem; color: var(--ocean); margin: .6rem 0 1rem; padding-top: 1.2rem; border-top: 1px solid rgba(47,109,120,.18); }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  .row-3 { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 1.2rem; }
+  .field { margin-bottom: 1.4rem; }
+  label, legend { display: block; font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; color: var(--teal); font-weight: 500; margin-bottom: .45rem; }
+  .req { color: var(--coral); }
+  input[type=text], input[type=email], input[type=tel], textarea, select {
+    width: 100%; padding: .8rem .9rem; font: inherit; font-size: 1rem; color: var(--ink); background: #fff;
+    border: 1px solid #d3dbde; border-radius: 0; transition: border-color .2s, box-shadow .2s; }
+  input:focus, textarea:focus, select:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px rgba(47,109,120,.15); }
+  textarea { min-height: 90px; resize: vertical; }
+  fieldset { border: none; }
+  .choice-group { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+  .choice { position: relative; }
+  .choice input { position: absolute; opacity: 0; }
+  .choice label { text-transform: none; letter-spacing: 0; font-size: 1rem; font-weight: 400; color: var(--ink); border: 1px solid #d3dbde; padding: .9rem 1rem; text-align: center; cursor: pointer; margin: 0; background: #fff; transition: all .2s; }
+  .choice input:checked + label { border-color: var(--teal); background: var(--teal); color: var(--sand); }
+  .choice input:focus-visible + label { box-shadow: 0 0 0 3px rgba(47,109,120,.3); }
+  .event-checks { display: grid; gap: .7rem; }
+  .event-check { display: flex; align-items: flex-start; gap: .8rem; border: 1px solid #d3dbde; background: #fff; padding: .85rem 1rem; cursor: pointer; text-transform: none; letter-spacing: 0; font-size: 1rem; font-weight: 400; color: var(--ink); margin: 0; transition: border-color .2s; }
+  .event-check:hover { border-color: var(--teal); }
+  .event-check input { accent-color: var(--teal); width: 1.15rem; height: 1.15rem; margin-top: .25rem; flex: none; }
+  .event-check small { display: block; color: var(--muted); font-size: .85rem; }
+  .hint { font-size: .85rem; color: var(--muted); margin-top: .35rem; text-transform: none; letter-spacing: 0; font-weight: 300; }
+  .attending-only.hidden { display: none; }
+  .form-actions { text-align: center; margin-top: 1rem; }
+  .form-msg { margin-top: 1.2rem; text-align: center; font-size: .95rem; }
+  .form-msg.error { color: #a3402f; }
+  .hp { position: absolute; left: -9999px; }
+  .thanks { text-align: center; padding: 3rem 1rem; }
+  .thanks h3 { font-family: var(--serif); font-weight: 400; font-size: 2.4rem; color: var(--ocean); }
+  .thanks p { color: var(--muted); margin-top: .8rem; }
+  .demo-note { background: #fff6df; border: 1px solid var(--peach); color: #6b4a20; font-size: .85rem; padding: .7rem 1rem; margin-bottom: 1.6rem; }
+
+  /* ---------- Footer ---------- */
+  footer { background: var(--ocean-deep); color: var(--sand); text-align: center; padding: 3.5rem 1.5rem; }
+  footer .footer-photo { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; object-position: 50% 35%; margin: 0 auto 1.2rem; border: 3px solid var(--peach); }
+  footer .names { font-family: var(--serif); font-size: 2.2rem; }
+  footer small { opacity: .65; letter-spacing: .15em; text-transform: uppercase; font-size: .7rem; }
+
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity .8s ease, transform .8s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  .polaroid.reveal.in:nth-child(1) { transform: rotate(-4deg); }
+  .polaroid.reveal.in:nth-child(2) { transform: rotate(3deg) translateY(1.6rem); }
+  .polaroid.reveal.in:nth-child(3) { transform: rotate(2.5deg) translateY(-.6rem); }
+  .polaroid.reveal.in:nth-child(4) { transform: rotate(-3deg) translateY(1rem); }
+  .polaroid.reveal.in:hover { transform: rotate(0) scale(1.04); }
+
+  @media (min-width: 861px) { nav .links { display: flex; gap: 1.8rem; align-items: center; } }
+  @media (max-width: 860px) {
+    nav { justify-content: flex-end; background: rgba(19,40,58,.95); }
+    .nav-toggle { display: block; background: none; border: 1px solid rgba(247,239,228,.5); color: var(--sand); padding: .4rem .7rem; font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; cursor: pointer; }
+    nav .links { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--ocean-deep); flex-direction: column; padding: 1rem 1.5rem 1.5rem; gap: 1.1rem; }
+    nav.open .links { display: flex; }
+    .hero { align-items: flex-start; min-height: 0; }
+    .hero-photo { position: relative; inset: auto; left: auto; width: 100%; height: auto; aspect-ratio: 4/5; object-position: 45% 50%; margin-top: -3rem; }
+    .hero { flex-direction: column; }
+    .hero::after { background: linear-gradient(180deg, var(--ocean-deep) 0%, var(--ocean-deep) 52%, rgba(19,40,58,0) 66%); }
+    .hero-inner { order: -1; padding: 5.5rem 1.5rem 0; text-align: center; margin: 0 auto; max-width: none; }
+    .countdown { margin: 1.6rem 0; }
+    .countdown { justify-content: center; }
+    .story-grid, .faq-grid { grid-template-columns: 1fr; }
+    .faq-photo { position: static; max-width: 360px; margin: 0 auto 1rem; }
+    .event-card { grid-template-columns: 1fr; }
+    .event-card .photo { min-height: 240px; }
+    .strip-track { grid-template-columns: repeat(5, 70vw); height: 320px; overflow-x: auto; scroll-snap-type: x mandatory; }
+    .strip-track figure { scroll-snap-align: center; }
+    .walk-list, .row, .row-3 { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+  <div class="links" id="nav-links">
+    <a href="#story">Our Story</a>
+    <a href="#weekend">The Weekend</a>
+    <a href="#map">Map</a>
+    <a href="#stay">Where to Stay</a>
+    <a href="#faq">FAQ</a>
+    <a href="#gifts">Gifts</a>
+    <a href="#rsvp" class="rsvp-link">RSVP</a>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <img class="hero-photo" src="images/orange-dress-bouquet.jpg" alt="Matilda holding a bouquet in the air with Michael">
+  <div class="hero-inner">
+    <p class="eyebrow">Along with their families</p>
+    <h1><span data-config="name1">Michael</span><span class="amp">&amp;</span><span data-config="name2">Matilda</span></h1>
+    <p class="invite">invite you to their wedding</p>
+    <p class="when" data-config="dateLong">Friday, 17 September 2027</p>
+    <div class="countdown" id="countdown" aria-label="Countdown to the wedding">
+      <div><span id="cd-days">–</span><small>Days</small></div>
+      <div><span id="cd-hours">–</span><small>Hours</small></div>
+      <div><span id="cd-mins">–</span><small>Minutes</small></div>
+    </div>
+    <a href="#rsvp" class="btn">RSVP by <span data-config="rsvpByShort">31 Jan</span></a>
+  </div>
+</header>
+
+<main>
+  <!-- ================= STORY ================= -->
+  <section id="story">
+    <div class="wrap story-grid">
+      <div class="story-text reveal">
+        <p class="eyebrow" style="color:var(--coral)">How it began</p>
+        <h2 style="font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,6vw,3.4rem);line-height:1.1;margin:.4rem 0 1.4rem">Our Story</h2>
+        <p class="lead">Two people, a lot of airports, more than a few pints, and one very good question.</p>
+        <p>From canal boats and beer gardens to dance floors, lakesides and the occasional matching outfit, we've spent the last few years collecting adventures together. Somewhere along the way we realised we'd quite like to keep doing that forever.</p>
+        <p>So we're bringing everyone we love to Sunshine Beach for the best adventure yet. We can't wait to celebrate with you.</p>
+        <p class="sign">M &amp; M x</p>
+      </div>
+      <div class="polaroids">
+        <figure class="polaroid reveal"><img src="images/ring-selfie.jpg" alt="Matilda showing her engagement ring" loading="lazy"><figcaption>The ring!</figcaption></figure>
+        <figure class="polaroid reveal"><img src="images/canal-boat.jpg" alt="Michael and Matilda on a canal boat" loading="lazy"><figcaption>Canal days</figcaption></figure>
+        <figure class="polaroid reveal"><img src="images/beer-garden.jpg" alt="Michael and Matilda in a beer garden" loading="lazy"><figcaption>Pint o'clock</figcaption></figure>
+        <figure class="polaroid reveal"><img src="images/film-party.jpg" alt="Michael and Matilda smiling at a party" loading="lazy" style="object-position:45% 50%"><figcaption>Party people</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WEEKEND ================= -->
+  <section id="weekend" class="alt">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Mark your calendar</p>
+        <h2>The Weekend</h2>
+        <p class="sub">Three chances to celebrate. Please let us know which ones you'll make in your RSVP.</p>
+        <svg class="divider" viewBox="0 0 70 18" aria-hidden="true"><path d="M0 9h26M44 9h26" stroke="currentColor"/><path d="M35 2c4 4 4 10 0 14c-4-4-4-10 0-14z" fill="currentColor"/></svg>
+      </div>
+
+      <div class="events">
+        <!-- Welcome drinks -->
+        <article class="event-card reveal">
+          <div class="photo"><img src="images/bar-black-and-white.jpg" alt="Michael and Matilda at a bar" loading="lazy"></div>
+          <div class="event-body">
+            <span class="pill">Optional</span><span class="pill">Kids welcome</span>
+            <h3>Welcome Drinks</h3>
+            <p class="date">Thursday · 16 September · from 6pm</p>
+            <p>We'll be in the <strong>front garden of the Sunshine Beach Surf Life Saving Club</strong> from 6pm. Come and join us whenever your flight lands, for one drink or a few!</p>
+            <p>This one's relaxed and <strong>completely optional</strong>. Drinks and food are <strong>pay your own way</strong> from the club's bar and bistro. It won't be a late one; we'll be saving ourselves for the big day.</p>
+            <dl class="facts">
+              <div><dt>Where</dt><dd>Sunshine Beach SLSC, Duke Street, Sunshine Beach</dd></div>
+              <div><dt>When</dt><dd>From 6pm, drop in any time</dd></div>
+              <div><dt>Food &amp; drink</dt><dd>Available to buy at the club</dd></div>
+            </dl>
+            <p style="margin-top:1rem"><a href="#map" data-map-jump="drinks">See it on the map →</a></p>
+          </div>
+        </article>
+
+        <!-- Wedding -->
+        <article class="event-card reveal">
+          <div class="photo"><img src="images/canal-bridge.jpg" alt="Michael and Matilda on a bridge over a canal" loading="lazy" style="object-position:72% 60%"></div>
+          <div class="event-body">
+            <span class="pill coral">The big day</span><span class="pill coral">Adults only</span>
+            <h3>The Wedding</h3>
+            <p class="date">Friday · 17 September</p>
+            <p>Coaches will collect everyone from <strong>Pilchers Gap, off Ross Crescent</strong> (the small park next to Sunseeker Apartments) in Sunshine Beach, take you to the wedding and bring you home again at the end of the night.</p>
+            <div class="timeline">
+              <div class="t-row"><time>2:30pm</time><span>Coaches leave Sunshine Beach</span></div>
+              <div class="t-row"><time>3:00pm</time><span>Arrive</span></div>
+              <div class="t-row"><time>3:15pm</time><span><strong>Ceremony begins</strong></span></div>
+              <div class="t-row"><time>3:45pm</time><span>Ceremony ends</span></div>
+              <div class="t-row"><time>4:00pm</time><span>First speeches &amp; welcome nibbles</span></div>
+              <div class="t-row"><time>4:30pm</time><span>Into the reception</span></div>
+              <div class="t-row"><time>6:30pm</time><span>Dance floor opens</span></div>
+              <div class="t-row"><time>10:30pm</time><span>Last drinks</span></div>
+              <div class="t-row"><time>11:00pm</time><span>Coaches pick up &amp; head home</span></div>
+            </div>
+            <p class="note"><strong>Coach timings are still to be confirmed.</strong> We'll update this page and let everyone know closer to the day.</p>
+            <p style="margin-top:1rem"><a href="#map" data-map-jump="coach">See the coach pick-up on the map →</a></p>
+          </div>
+        </article>
+
+        <!-- Recovery -->
+        <article class="event-card reveal">
+          <div class="photo"><img src="images/lift-matching-outfits.jpg" alt="Michael and Matilda in matching tropical outfits" loading="lazy" style="object-position:50% 45%"></div>
+          <div class="event-body">
+            <span class="pill">Kids welcome</span>
+            <h3>Recovery</h3>
+            <p class="date">Saturday · 18 September · from midday</p>
+            <p>Kindly hosted by Matilda's parents, <strong>Roz &amp; James</strong>, from midday. Come along for food, drinks and stories from the big day.</p>
+            <dl class="facts">
+              <div><dt>Where</dt><dd>32 Adams Street, Sunshine Beach</dd></div>
+              <div><dt>When</dt><dd>From 12pm</dd></div>
+            </dl>
+            <p style="margin-top:1.2rem"><strong>Need help over the weekend?</strong> If you get lost or need anything at all, call Roz or James:</p>
+            <div class="contacts">
+              <a class="contact" href="tel:+61447796786"><small>Roz</small><b>0447 796 786</b></a>
+              <a class="contact" href="tel:+61428998118"><small>James</small><b>0428 998 118</b></a>
+            </div>
+            <p style="margin-top:1rem"><a href="#map" data-map-jump="recovery">See it on the map →</a></p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MAP ================= -->
+  <section id="map" class="dark">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Finding your way</p>
+        <h2>It's all a short walk</h2>
+        <p class="sub">Stay in Sunshine Beach and you can stroll to the welcome drinks, the coach pick-up and the recovery.</p>
+        <svg class="divider" viewBox="0 0 70 18" aria-hidden="true"><path d="M0 9h26M44 9h26" stroke="currentColor"/><path d="M35 2c4 4 4 10 0 14c-4-4-4-10 0-14z" fill="currentColor"/></svg>
+      </div>
+      <div class="reveal">
+        <div class="map-tabs" role="tablist">
+          <button class="map-tab" role="tab" data-loc="drinks" aria-selected="true">Thu · Welcome drinks</button>
+          <button class="map-tab" role="tab" data-loc="coach" aria-selected="false">Fri · Coach pick-up</button>
+          <button class="map-tab" role="tab" data-loc="recovery" aria-selected="false">Sat · Recovery</button>
+        </div>
+        <div class="map-frame">
+          <iframe id="map-iframe" title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <div class="map-caption">
+          <div><strong id="map-title"></strong> · <address id="map-address" style="display:inline"></address></div>
+          <a id="map-directions" target="_blank" rel="noopener">Get directions →</a>
+        </div>
+      </div>
+      <div class="walk-list reveal">
+        <div class="walk"><b>Surf Club</b><span>Welcome drinks · Thursday from 6pm</span></div>
+        <div class="walk"><b>Pilchers Gap</b><span>Coach pick-up · Friday 2:30pm (TBC)</span></div>
+        <div class="walk"><b>32 Adams Street</b><span>Recovery · Saturday from midday</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STAY ================= -->
+  <section id="stay" class="alt">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Planning your trip</p>
+        <h2>Travel &amp; Where to Stay</h2>
+        <svg class="divider" viewBox="0 0 70 18" aria-hidden="true"><path d="M0 9h26M44 9h26" stroke="currentColor"/><path d="M35 2c4 4 4 10 0 14c-4-4-4-10 0-14z" fill="currentColor"/></svg>
+      </div>
+
+      <div class="banner reveal">
+        <div class="icon" aria-hidden="true">✈︎</div>
+        <div><strong>Book early!</strong> Flights and accommodation on the Sunshine Coast sell out fast, and September is a busy time of year. We'd recommend locking in your flights and somewhere to stay as soon as you can.</div>
+      </div>
+
+      <div class="cards">
+        <div class="card featured reveal">
+          <h3>Our pick: Sunshine Beach</h3>
+          <p>Stay in Sunshine Beach and everything is walking distance: the welcome drinks, the coach pick-up and the recovery. Beach, cafés and the surf club are on your doorstep too.</p>
+          <p style="margin-top:.8rem"><strong>On a budget?</strong> Sunseeker is the closest to everything. Other apartments in Sunshine Beach and Noosa Junction are good-value options too.</p>
+        </div>
+        <div class="card reveal">
+          <h3>Other options</h3>
+          <ul>
+            <li><strong>Noosa Heads</strong>: a short drive or taxi away, with Hastings Street, restaurants and the national park.</li>
+            <li><strong>Noosa Junction</strong>: next door to Sunshine Beach and often good value.</li>
+            <li><strong>Noosaville</strong>: along the river and usually a cheaper option.</li>
+          </ul>
+        </div>
+        <div class="card reveal">
+          <h3>Flying in</h3>
+          <p>Sunshine Coast Airport (MCY) is the closest, about 25 minutes' drive from Sunshine Beach. Brisbane Airport (BNE) is roughly 1 hour 45 minutes south and has more flight options.</p>
+        </div>
+        <div class="card reveal">
+          <h3>Good to know</h3>
+          <ul>
+            <li>Lots of places have a <strong>3-night minimum</strong>, and some have <strong>5 nights</strong>. Check before you book, or make a holiday of it!</li>
+            <li><strong>Babies or childcare needs?</strong> Give us a call. We're happy to chat through options.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section id="faq">
+    <div class="wrap faq-grid">
+      <div class="faq-photo reveal"><img src="images/lakeside.jpg" alt="Michael and Matilda holding glasses of champagne by a lake" loading="lazy"></div>
+      <div class="reveal">
+        <p class="eyebrow" style="color:var(--coral)">Good to know</p>
+        <h2 style="font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,6vw,3.4rem);line-height:1.1;margin:.4rem 0 1rem">Questions</h2>
+        <details><summary>What should I wear?</summary><p>Dress to celebrate: think smart summer cocktail. Mid-September on the Sunshine Coast is usually warm and sunny during the day and cooler once the sun goes down, so bring a layer for the evening. Part of the day may be outdoors, so shoes you can stand in on grass are a good idea.</p></details>
+        <details><summary>Are kids welcome?</summary><p>Little ones are very welcome at the welcome drinks and the recovery, but the wedding itself is adults only. Please include any children in your RSVP with their ages. If you have babies or childcare needs, give us a call and we'll happily chat through options.</p></details>
+        <details><summary>How do I get to the wedding?</summary><p>Coaches will pick everyone up from Pilchers Gap, off Ross Crescent (the small park next to Sunseeker Apartments) in Sunshine Beach, and bring you back at the end of the night, so there's no need to drive. Timings are still to be confirmed and we'll update this page.</p></details>
+        <details><summary>Do I need to come to everything?</summary><p>Not at all. The welcome drinks and recovery are relaxed and optional. Just tick the ones you're coming to in your RSVP so we know roughly how many to expect.</p></details>
+        <details><summary>I have dietary requirements</summary><p>No problem. Add them to your RSVP (for everyone in your group) and we'll pass them on to the caterers. Please be specific about allergies.</p></details>
+        <details><summary>Do you have a gift registry?</summary><p>Having you there is the best gift. If you'd like to give something, you'll find the details in <a href="#gifts">Gifts &amp; Donations</a>.</p></details>
+        <details><summary>When do I need to RSVP by?</summary><p>Please RSVP by <strong data-config="rsvpBy">31 January 2027</strong>, so we can confirm numbers and you can get your travel booked.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DONATIONS ================= -->
+  <section id="gifts" class="alt">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">With love</p>
+        <h2>Gifts &amp; Donations</h2>
+        <svg class="divider" viewBox="0 0 70 18" aria-hidden="true"><path d="M0 9h26M44 9h26" stroke="currentColor"/><path d="M35 2c4 4 4 10 0 14c-4-4-4-10 0-14z" fill="currentColor"/></svg>
+      </div>
+      <div class="gift-intro reveal">
+        <p class="lead">Having you there to celebrate with us is the greatest gift of all.</p>
+        <p>We know many of you are travelling a long way to be there, so please don't feel you need to give anything more. If you would like to, we'd be so grateful for a donation towards <span data-config="donationFor">our honeymoon</span>.</p>
+        <p>You can transfer to the account below. Please pop your name in the reference so we can say thank you!</p>
+      </div>
+      <div class="bank reveal">
+        <h3>Bank transfer</h3>
+        <dl>
+          <div class="bank-row"><dt>Account name</dt><dd data-config="bankName">Matilda Longfield and Michael Fatouris</dd><button class="copy-btn" data-copy="bankName">Copy</button></div>
+          <div class="bank-row"><dt>BSB</dt><dd data-config="bankBSB">633-123</dd><button class="copy-btn" data-copy="bankBSB">Copy</button></div>
+          <div class="bank-row"><dt>Account no.</dt><dd data-config="bankAccount">186 516 191</dd><button class="copy-btn" data-copy="bankAccount">Copy</button></div>
+          <div class="bank-row"><dt>Reference</dt><dd>Your name</dd><span></span></div>
+        </dl>
+      </div>
+      <p class="gift-link reveal" id="gift-link-wrap" hidden><a class="btn" id="gift-link" target="_blank" rel="noopener">Give online</a></p>
+    </div>
+  </section>
+
+  <!-- ================= RSVP ================= -->
+  <section id="rsvp">
+    <img class="bg" src="images/beer-garden.jpg" alt="" aria-hidden="true">
+    <div class="narrow">
+      <div class="section-head reveal">
+        <p class="eyebrow">Will you join us?</p>
+        <h2>RSVP</h2>
+        <svg class="divider" viewBox="0 0 70 18" aria-hidden="true"><path d="M0 9h26M44 9h26" stroke="currentColor"/><path d="M35 2c4 4 4 10 0 14c-4-4-4-10 0-14z" fill="currentColor"/></svg>
+      </div>
+      <p class="deadline">Kindly reply by <span data-config="rsvpBy">31 January 2027</span></p>
+
+      <form id="rsvp-form" novalidate>
+        <div id="demo-note" class="demo-note" hidden>
+          <strong>Preview mode:</strong> no form service is connected yet, so responses are only saved in this browser. See the README to connect Google Sheets.
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="name">Your full name <span class="req">*</span></label>
+            <input type="text" id="name" name="name" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="email">Email <span class="req">*</span></label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+          </div>
+        </div>
+
+        <fieldset class="field">
+          <legend>Will you be joining us? <span class="req">*</span></legend>
+          <div class="choice-group">
+            <div class="choice"><input type="radio" id="att-yes" name="attending" value="Yes" required><label for="att-yes">Joyfully accept</label></div>
+            <div class="choice"><input type="radio" id="att-no" name="attending" value="No"><label for="att-no">Regretfully decline</label></div>
+          </div>
+        </fieldset>
+
+        <div class="attending-only hidden" id="attending-fields">
+          <p class="form-section">Your group</p>
+          <div class="row-3">
+            <div class="field">
+              <label for="adults">Adults</label>
+              <select id="adults" name="adults">
+                <option>1</option><option>2</option><option>3</option><option>4</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="children">Children <span style="text-transform:none;letter-spacing:0;font-weight:300">(drinks &amp; recovery)</span></label>
+              <select id="children" name="children">
+                <option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="phone">Mobile</label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel">
+            </div>
+          </div>
+
+          <div class="field" id="guest-names-field" hidden>
+            <label for="guest_names">Names of everyone in your group</label>
+            <input type="text" id="guest_names" name="guest_names" placeholder="e.g. Sam Taylor, Ruby Taylor">
+          </div>
+
+          <div class="field" id="children-ages-field" hidden>
+            <label for="children_ages">Children's ages</label>
+            <input type="text" id="children_ages" name="children_ages" placeholder="e.g. 8 months, 4 and 7">
+            <p class="hint">Kids are welcome at the welcome drinks and recovery. The wedding is adults only.</p>
+          </div>
+
+          <fieldset class="field">
+            <legend>Which events will you come to?</legend>
+            <div class="event-checks">
+              <label class="event-check"><input type="checkbox" name="events" value="Welcome drinks (Thu)"><span>Welcome drinks<small>Thursday 16 Sept from 6pm · Sunshine Beach Surf Club</small></span></label>
+              <label class="event-check"><input type="checkbox" name="events" value="Wedding (Fri)" checked><span>The wedding<small>Friday 17 Sept · coaches from Pilchers Gap · adults only</small></span></label>
+              <label class="event-check"><input type="checkbox" name="events" value="Recovery (Sat)"><span>Recovery<small>Saturday 18 Sept from midday · 32 Adams St</small></span></label>
+            </div>
+          </fieldset>
+
+          <p class="form-section">The fun stuff</p>
+
+          <div class="field">
+            <label for="song">Song request</label>
+            <input type="text" id="song" name="song" placeholder="The song that'll get you on the dance floor">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="message">A note for the couple</label>
+          <textarea id="message" name="message"></textarea>
+        </div>
+
+        <div class="field" id="dietary-field" hidden>
+            <label for="dietary">Dietary requirements or allergies</label>
+            <textarea id="dietary" name="dietary" placeholder="e.g. Sam: vegetarian. Ruby: nut allergy."></textarea>
+            <p class="hint">Please include everyone in your group, kids too.</p>
+        </div>
+
+        <!-- Spam honeypot: real people never see or fill this -->
+        <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <div class="form-actions">
+          <button type="submit" class="btn" id="submit-btn">Send RSVP</button>
+        </div>
+        <p class="form-msg" id="form-msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <img class="footer-photo" src="images/airport.jpg" alt="" aria-hidden="true">
+  <p class="names"><span data-config="name1">Michael</span> &amp; <span data-config="name2">Matilda</span></p>
+  <small><span data-config="dateShort">17 · 09 · 2027</span> · Sunshine Beach</small>
+  <p style="margin-top:1rem;font-size:.9rem;opacity:.8">Questions? Email us at <a data-config-href="contactEmail" href="mailto:michaelandmatilda2027@gmail.com" style="color:var(--peach)"><span data-config="contactEmail">michaelandmatilda2027@gmail.com</span></a></p>
+</footer>
+
+<script>
+/* =====================================================================
+   EDIT THESE DETAILS. Everything below updates across the site.
+   ===================================================================== */
+const CONFIG = {
+  name1: "Michael",
+  name2: "Matilda",
+  weddingDateTime: "2027-09-17T15:15:00+10:00",   // ceremony start, Queensland time (AEST, UTC+10)
+  dateLong: "Friday, 17 September 2027",
+  dateShort: "17 · 09 · 2027",
+  rsvpBy: "31 January 2027",
+  rsvpByShort: "31 Jan",
+  contactEmail: "michaelandmatilda2027@gmail.com",
+
+  // Donations section
+  donationFor: "our honeymoon",        // finishes the sentence "a donation towards ..."
+  bankName: "Matilda Longfield and Michael Fatouris",
+  bankBSB: "633-123",
+  bankAccount: "186 516 191",
+  donationLink: "",                    // optional: link to an online gift/donation page
+
+  // Where RSVPs are sent. Leave empty to run in preview mode.
+  //  • Google Sheets: your Apps Script web-app URL ending in /exec
+  //  • Formspree:     "https://formspree.io/f/xxxxxxxx"
+  formEndpoint: "https://script.google.com/macros/s/AKfycbyQy3PJLRepXG8Yyb2gRgvkTE7Aonj0fmpyQ7F4gFR9q0gLRid5k8NaaSwiMyhk9T3U/exec"
+};
+
+const LOCATIONS = {
+  drinks:   { title: "Welcome drinks · Sunshine Beach Surf Life Saving Club", address: "Duke Street, Sunshine Beach QLD 4567",
+              query: "Sunshine Beach Surf Life Saving Club, Duke St, Sunshine Beach QLD 4567" },
+  coach:    { title: "Coach pick-up · Pilchers Gap", address: "Off Ross Crescent, next to Sunseeker Apartments, Sunshine Beach QLD 4567",
+              query: "Pilchers Gap, Sunshine Beach QLD 4567" },
+  recovery: { title: "Recovery · Roz & James's", address: "32 Adams Street, Sunshine Beach QLD 4567",
+              query: "32 Adams St, Sunshine Beach QLD 4567" }
+};
+/* ===================================================================== */
+
+// Apply config
+document.querySelectorAll("[data-config]").forEach(el => { const v = CONFIG[el.dataset.config]; if (v) el.textContent = v; });
+document.querySelectorAll("[data-config-href]").forEach(el => { el.href = "mailto:" + CONFIG[el.dataset.configHref]; });
+
+// Donations: copy buttons + optional link
+document.querySelectorAll(".copy-btn").forEach(btn => btn.addEventListener("click", async () => {
+  let text = CONFIG[btn.dataset.copy];
+  if (btn.dataset.copy !== "bankName") text = text.replace(/[\s-]/g, "");
+  try { await navigator.clipboard.writeText(text); }
+  catch (_) { const t = document.createElement("textarea"); t.value = text; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); }
+  btn.textContent = "Copied"; btn.classList.add("done");
+  setTimeout(() => { btn.textContent = "Copy"; btn.classList.remove("done"); }, 1800);
+}));
+if (CONFIG.donationLink) {
+  document.getElementById("gift-link").href = CONFIG.donationLink;
+  document.getElementById("gift-link-wrap").hidden = false;
+}
+
+// Countdown
+const target = new Date(CONFIG.weddingDateTime).getTime();
+function tick() {
+  const diff = target - Date.now();
+  if (diff <= 0) { document.getElementById("countdown").innerHTML = '<div><span>Just married!</span></div>'; return; }
+  document.getElementById("cd-days").textContent = Math.floor(diff / 864e5);
+  document.getElementById("cd-hours").textContent = Math.floor(diff / 36e5) % 24;
+  document.getElementById("cd-mins").textContent = Math.floor(diff / 6e4) % 60;
+}
+tick(); setInterval(tick, 30000);
+
+// Nav
+const nav = document.getElementById("nav");
+const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 60);
+window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+const toggle = nav.querySelector(".nav-toggle");
+toggle.addEventListener("click", () => { const open = nav.classList.toggle("open"); toggle.setAttribute("aria-expanded", open); });
+nav.querySelectorAll(".links a").forEach(a => a.addEventListener("click", () => { nav.classList.remove("open"); toggle.setAttribute("aria-expanded", false); }));
+
+// Reveal on scroll
+const io = new IntersectionObserver(entries => entries.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+}), { threshold: 0.1 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+// Map tabs
+const iframe = document.getElementById("map-iframe");
+function showLocation(key) {
+  const loc = LOCATIONS[key];
+  document.querySelectorAll(".map-tab").forEach(t => t.setAttribute("aria-selected", t.dataset.loc === key));
+  iframe.src = "https://maps.google.com/maps?q=" + encodeURIComponent(loc.query) + "&z=16&output=embed";
+  iframe.title = "Map: " + loc.title;
+  document.getElementById("map-title").textContent = loc.title;
+  document.getElementById("map-address").textContent = loc.address;
+  document.getElementById("map-directions").href = "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(loc.query);
+}
+document.querySelectorAll(".map-tab").forEach(t => t.addEventListener("click", () => showLocation(t.dataset.loc)));
+document.querySelectorAll("[data-map-jump]").forEach(a => a.addEventListener("click", () => showLocation(a.dataset.mapJump)));
+showLocation("drinks");
+
+// RSVP form
+const form = document.getElementById("rsvp-form");
+const msg = document.getElementById("form-msg");
+const attendingFields = document.getElementById("attending-fields");
+const adultsSel = document.getElementById("adults");
+const childrenSel = document.getElementById("children");
+if (!CONFIG.formEndpoint) document.getElementById("demo-note").hidden = false;
+
+form.querySelectorAll('input[name="attending"]').forEach(r => r.addEventListener("change", () => {
+  attendingFields.classList.toggle("hidden", form.attending.value !== "Yes");
+  document.getElementById("dietary-field").hidden = form.attending.value !== "Yes";
+}));
+function updateGroup() {
+  document.getElementById("guest-names-field").hidden = adultsSel.value === "1" && childrenSel.value === "0";
+  document.getElementById("children-ages-field").hidden = childrenSel.value === "0";
+}
+adultsSel.addEventListener("change", updateGroup);
+childrenSel.addEventListener("change", updateGroup);
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  msg.className = "form-msg"; msg.textContent = "";
+  if (!form.name.value.trim() || !form.email.value || !form.email.checkValidity() || !form.attending.value) {
+    msg.className = "form-msg error";
+    msg.textContent = "Please add your name, a valid email, and let us know if you can make it.";
+    return;
+  }
+  if (form._gotcha.value) return; // bot
+
+  const yes = form.attending.value === "Yes";
+  const data = {
+    submitted: new Date().toISOString(),
+    name: form.name.value.trim(),
+    email: form.email.value.trim(),
+    attending: form.attending.value,
+    adults: yes ? adultsSel.value : "0",
+    children: yes ? childrenSel.value : "0",
+    children_ages: yes ? form.children_ages.value.trim() : "",
+    guest_names: yes ? form.guest_names.value.trim() : "",
+    phone: yes ? form.phone.value.trim() : "",
+    events: yes ? [...form.querySelectorAll('input[name="events"]:checked')].map(c => c.value).join(", ") : "",
+    dietary: yes ? form.dietary.value.trim() : "",
+    song: yes ? form.song.value.trim() : "",
+    message: form.message.value.trim()
+  };
+
+  const btn = document.getElementById("submit-btn");
+  btn.disabled = true; btn.textContent = "Sending…";
+  try {
+    if (!CONFIG.formEndpoint) {
+      try { const s = JSON.parse(localStorage.getItem("rsvps") || "[]"); s.push(data); localStorage.setItem("rsvps", JSON.stringify(s)); } catch (_) {}
+      console.log("RSVP (preview mode):", data);
+    } else if (CONFIG.formEndpoint.includes("script.google.com")) {
+      await fetch(CONFIG.formEndpoint, { method: "POST", mode: "no-cors", body: new URLSearchParams(data) });
+    } else {
+      const res = await fetch(CONFIG.formEndpoint, {
+        method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({ ...data, _subject: `RSVP: ${data.name} (${data.attending})` })
+      });
+      if (!res.ok) throw new Error("Bad response " + res.status);
+    }
+    const first = escapeHtml(data.name.split(" ")[0]);
+    form.innerHTML = yes
+      ? `<div class="thanks"><h3>We can't wait to see you!</h3><p>Thanks, ${first}! Your RSVP is in. Now go book those flights before they sell out.</p></div>`
+      : `<div class="thanks"><h3>You'll be missed</h3><p>Thank you for letting us know, ${first}. We'll raise a glass to you.</p></div>`;
+    form.scrollIntoView({ behavior: "smooth", block: "center" });
+  } catch (err) {
+    console.error(err);
+    btn.disabled = false; btn.textContent = "Send RSVP";
+    msg.className = "form-msg error";
+    msg.innerHTML = `Sorry, something went wrong. Please try again, or email us at <a href="mailto:${CONFIG.contactEmail}">${CONFIG.contactEmail}</a>.`;
+  }
+});
+function escapeHtml(s) { return s.replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c])); }
+</script>
+</body>
+</html>
